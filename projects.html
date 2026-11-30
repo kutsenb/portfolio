@@ -62,7 +62,8 @@
     </header>
 
     <!-- ================= Main content: full project write-ups =================
-         Projects are grouped by category. Writing about a project goes
+         Listed newest first. The line under each title says whether it
+         is Undergrad or Personal work. Writing about a project goes
          inside its entry-block as extra <p> paragraphs, just above the
          .entry-meta line.
          Each entry-block optionally holds a .photo-row with a
@@ -74,20 +75,18 @@
       <h2 class="section-heading">Projects</h2>
       <p class="page-intro">Engineering builds from coursework and personal work, with occasional writing on what I'm learning.</p>
 
-      <!-- Remove the comment markers once there is capstone writing to show.
-      <h2 class="category-heading">Capstone</h2>
-
-      <div class="entry-block" id="capstone">
-        <h3>Capstone title</h3>
-        <p>Writing goes here.</p>
-        <p class="entry-meta">Tool &middot; Tool</p>
+      <div class="entry-block" id="personal-portfolio-website">
+        <h2>Personal Portfolio Website</h2>
+        <span class="entry-date">Personal</span>
+        <p>
+           Designed and deployed a responsive personal website hosted on a custom domain.
+        </p>
+        <p class="entry-meta">HTML &middot; CSS &middot; JavaScript &middot; Git</p>
       </div>
-      -->
-
-      <h2 class="category-heading">Undergrad</h2>
 
       <div class="entry-block" id="solar-water-monitor">
-        <h3>Solar Powered Floating Water Quality Monitor</h3>
+        <h2>Solar Powered Floating Water Quality Monitor</h2>
+        <span class="entry-date">Undergrad</span>
         <p>
           A floating platform with dual-axis sun tracking that measures water
           pH and temperature and streams readings to a live dashboard. Built
@@ -99,7 +98,8 @@
       </div>
 
       <div class="entry-block" id="security-object-tracking">
-        <h3>Automated Security and Object Tracking System</h3>
+        <h2>Automated Security and Object Tracking System</h2>
+        <span class="entry-date">Undergrad</span>
         <p>
           A LabVIEW control system integrating ultrasonic sensors and DAQ
           hardware for two-axis object tracking, with documented calibration
@@ -110,7 +110,8 @@
       </div>
 
       <div class="entry-block" id="medical-rover">
-        <h3>Remote Controlled Rover</h3>
+        <h2>Remote Controlled Rover</h2>
+        <span class="entry-date">Undergrad</span>
         <p>
           A remote-controlled rover with Ackermann steering and a custom PLA
           gearbox that carries medical supplies through hospitals, reducing
@@ -122,7 +123,8 @@
       </div>
 
       <div class="entry-block" id="plant-watering">
-        <h3>Automated Plant Watering System</h3>
+        <h2>Automated Plant Watering System</h2>
+        <span class="entry-date">Undergrad</span>
         <p>
           A Java program that reads a soil moisture sensor and switches a
           12 V pump on and off to keep soil moisture in range, with live
@@ -130,16 +132,6 @@
         </p>
         <div class="photo-row" data-photos="plant" data-title="Automated Plant Watering System"></div>
         <p class="entry-meta">Java &middot; Arduino &middot; Firmata4j &middot; JUnit</p>
-      </div>
-
-      <h2 class="category-heading">Personal</h2>
-
-      <div class="entry-block" id="personal-portfolio-website">
-        <h3>Personal Portfolio Website</h3>
-        <p>
-           Designed and deployed a responsive personal website hosted on a custom domain.
-        </p>
-        <p class="entry-meta">HTML &middot; CSS &middot; JavaScript &middot; Git</p>
       </div>
 
     </main>
