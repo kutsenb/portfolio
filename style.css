@@ -1,7 +1,7 @@
 /* =====================================================================
    Portfolio stylesheet
-   Single stylesheet shared by index.html, projects.html, posts.html and
-   experiences.html (cv/email are plain links, no page of their own).
+   Single stylesheet shared by index.html, projects.html, hobbies.html and
+   certificates.html (cv/email are plain links, no page of their own).
    Organized top-to-bottom in the order sections appear on the page:
    variables/theme -> reset -> layout -> header -> nav/icons -> content
    -> entry list/blocks (projects, posts, experiences) -> footer ->
@@ -398,10 +398,24 @@ a:hover {
   border-bottom: none;
 }
 
-.entry-block h2 {
+.entry-block h2,
+.entry-block h3 {
   font-size: 17px;
   margin: 0 0 4px;
   font-weight: 600;
+}
+
+/* Project titles have no date line under them, so they need their own gap */
+.entry-block h3 {
+  margin-bottom: 8px;
+}
+
+/* Group label on the projects page (Capstone, Undergrad, Personal) */
+.category-heading {
+  font-size: 15px;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin: 24px 0 0;
 }
 
 .entry-block .entry-date {
