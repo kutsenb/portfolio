@@ -351,44 +351,9 @@ a:hover {
 }
 
 /* ---------------------------------------------------------------------
-   Entry list (title + date rows, used by the posts page) and entry
-   blocks (title + date + full description, used by projects and
-   experiences pages). Shared across content types so all three
-   sections look consistent.
+   Entry blocks (title + muted line + description), used by the home,
+   projects, hobbies and certificates pages so they all look consistent.
    --------------------------------------------------------------------- */
-.entry-list {
-  list-style: none;
-  margin: 0;
-  padding: 0;
-}
-
-.entry-list li {
-  display: flex;
-  justify-content: space-between;
-  align-items: baseline;
-  gap: 16px;
-  padding: 6px 0;
-  border-bottom: 1px solid var(--border);
-}
-
-.entry-list li:last-child {
-  border-bottom: none;
-}
-
-.entry-list a {
-  text-decoration: none;
-}
-
-.entry-list a:hover {
-  text-decoration: underline;
-}
-
-.entry-list .entry-date {
-  color: var(--text-muted);
-  font-size: 14px;
-  white-space: nowrap;
-}
-
 .entry-block {
   padding: 24px 0;
   border-bottom: 1px solid var(--border);
@@ -436,8 +401,8 @@ a:hover {
   margin-top: 20px;
 }
 
-/* Extra breathing room above a paragraph that follows an entry-list,
-   e.g. the "Have a look at..." line under the home page's Latest list. */
+/* Extra breathing room above the closing "Have a look at..." line on the
+   home page. */
 .content p.after-list {
   margin-top: 18px;
 }
@@ -586,11 +551,5 @@ a:hover {
 
   .icon-links {
     gap: 12px;
-  }
-
-  .entry-list li {
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 2px;
   }
 }
