@@ -372,8 +372,17 @@ a:hover {
 .entry-block .entry-date {
   color: var(--text-muted);
   font-size: 14px;
-  display: block;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  column-gap: 16px;
   margin-bottom: 10px;
+}
+
+/* Optional location, pushed to the right edge of the muted line (it stays
+   on the right if it wraps onto its own line on a phone). */
+.entry-location {
+  margin-left: auto;
 }
 
 .entry-block p {
