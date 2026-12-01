@@ -3,8 +3,8 @@
 // A decorative pixel-art bee, drawn on a canvas in the style of the one in
 // Minecraft: yellow and black striped body, black eyes and antennae, little
 // legs, a stinger, and translucent wings that flutter. It hangs about 2 cm
-// from the cursor (2 CSS centimetres), faces the way the cursor is, tilts as
-// it flies, and wears a name tag that reads "Fall report underway".
+// from the cursor (2 CSS centimetres), faces the way the cursor is, and
+// tilts as it flies.
 //
 // - Pure decoration: hidden from screen readers and never blocks clicks.
 // - Works with a mouse or a finger (it follows the last touch).
@@ -17,7 +17,6 @@
 (function () {
   "use strict";
 
-  var MESSAGE = "Fall report underway";
   var DISTANCE_CM = 2; // how far the bee stays from the cursor
   var CELL = 5; // CSS pixels per pixel of bee
 
@@ -132,16 +131,9 @@
     var ctx = canvas.getContext("2d");
     ctx.imageSmoothingEnabled = false;
 
-    var tag = document.createElement("div");
-    tag.className = "mc-bee-tag";
-    tag.textContent = MESSAGE;
-
     bee.appendChild(canvas);
-    bee.appendChild(tag);
     document.body.appendChild(bee);
 
-    var tagWidth = tag.offsetWidth;
-    var tagHeight = tag.offsetHeight;
     var distance = DISTANCE_CM * measureCentimetres();
 
     function homePoint() {
@@ -171,10 +163,9 @@
     }
 
     function place(x, y, bobX, bobY) {
-      var halfTag = tagWidth / 2 + 6;
-      var px = clamp(x, halfTag, Math.max(halfTag, window.innerWidth - halfTag));
+      var halfWidth = cssWidth / 2 + 4;
+      var px = clamp(x, halfWidth, Math.max(halfWidth, window.innerWidth - halfWidth));
       var py = clamp(y, cssHeight / 2 + 4, Math.max(cssHeight / 2 + 4, window.innerHeight - cssHeight / 2 - 4));
-      bee.classList.toggle("is-below", py - cssHeight / 2 < tagHeight + 14);
       bee.style.transform =
         "translate3d(" + (px - cssWidth / 2 + bobX).toFixed(1) + "px," + (py - cssHeight / 2 + bobY).toFixed(1) + "px,0)";
     }

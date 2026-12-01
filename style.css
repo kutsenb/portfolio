@@ -435,9 +435,7 @@ button:focus-visible {
 
 /* ---------------------------------------------------------------------
    Minecraft bee (bee.js, capstone page only)
-   A fixed, click-through layer. bee.js moves it with a transform; the
-   name tag sits above the bee, or below it when the bee is near the top
-   of the window.
+   A fixed, click-through layer that bee.js moves with a transform.
    --------------------------------------------------------------------- */
 .mc-bee {
   position: fixed;
@@ -458,23 +456,6 @@ button:focus-visible {
    theme, so give it a faint light halo there. */
 :root:not([data-theme="light"]) .mc-bee canvas {
   filter: drop-shadow(0 0 1.5px rgba(255, 255, 255, 0.55));
-}
-
-.mc-bee-tag {
-  position: absolute;
-  left: 50%;
-  bottom: calc(100% + 2px);
-  transform: translateX(-50%);
-  white-space: nowrap;
-  padding: 2px 8px;
-  background: rgba(0, 0, 0, 0.72);
-  color: #ffffff;
-  font: 12px/1.5 ui-monospace, "Cascadia Mono", Consolas, "Courier New", monospace;
-}
-
-.mc-bee.is-below .mc-bee-tag {
-  bottom: auto;
-  top: calc(100% + 2px);
 }
 
 /* ---------------------------------------------------------------------
