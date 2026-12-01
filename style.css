@@ -1,7 +1,8 @@
 /* =====================================================================
    Portfolio stylesheet
-   Single stylesheet shared by index.html, projects.html, hobbies.html and
-   certificates.html (cv/email are plain links, no page of their own).
+   Single stylesheet shared by index.html, projects.html, hobbies.html,
+   certificates.html and capstone.html (cv/email are plain links, no page
+   of their own).
    Organized top-to-bottom in the order sections appear on the page:
    variables/theme -> reset -> layout -> header -> nav/icons -> content
    -> entry list/blocks (projects, posts, experiences) -> footer ->
@@ -76,6 +77,12 @@ a:visited {
 
 a:hover {
   opacity: 0.85;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 2px solid var(--text-muted);
+  outline-offset: 3px;
 }
 
 /* ---------------------------------------------------------------------
@@ -415,6 +422,59 @@ a:hover {
 /* Shown on pages with no entries yet (e.g. posts before the first one) */
 .empty-state {
   color: var(--text-muted);
+}
+
+/* ---------------------------------------------------------------------
+   Capstone page (capstone.html)
+   For now a short status page: a heading and one line of text.
+   --------------------------------------------------------------------- */
+.breadcrumb {
+  font-size: 14px;
+  margin: 0 0 4px;
+}
+
+/* ---------------------------------------------------------------------
+   Minecraft bee (bee.js, capstone page only)
+   A fixed, click-through layer. bee.js moves it with a transform; the
+   name tag sits above the bee, or below it when the bee is near the top
+   of the window.
+   --------------------------------------------------------------------- */
+.mc-bee {
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 900;
+  pointer-events: none;
+  will-change: transform;
+}
+
+.mc-bee canvas {
+  display: block;
+  image-rendering: pixelated;
+  transform-origin: 50% 60%;
+}
+
+/* The bee's black antennae, legs and stinger would vanish against the dark
+   theme, so give it a faint light halo there. */
+:root:not([data-theme="light"]) .mc-bee canvas {
+  filter: drop-shadow(0 0 1.5px rgba(255, 255, 255, 0.55));
+}
+
+.mc-bee-tag {
+  position: absolute;
+  left: 50%;
+  bottom: calc(100% + 2px);
+  transform: translateX(-50%);
+  white-space: nowrap;
+  padding: 2px 8px;
+  background: rgba(0, 0, 0, 0.72);
+  color: #ffffff;
+  font: 12px/1.5 ui-monospace, "Cascadia Mono", Consolas, "Courier New", monospace;
+}
+
+.mc-bee.is-below .mc-bee-tag {
+  bottom: auto;
+  top: calc(100% + 2px);
 }
 
 /* ---------------------------------------------------------------------
