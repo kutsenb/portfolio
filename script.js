@@ -49,7 +49,8 @@
 // previous/next buttons (or the left/right arrow keys) that move through
 // that set only. Esc, the close button, or a click outside the photo
 // closes it. A link's data-caption is shown under the photo. A gallery
-// marked data-lightbox="small" opens its photos at a smaller size.
+// marked data-lightbox="small" opens its photos at a smaller size, all
+// scaled to fill the same box.
 //
 // Project photos: when a project has more than three, the third gets a
 // "+N" label. A photo whose file is missing is removed, so a page never
@@ -149,6 +150,10 @@
     figure = document.createElement("figure");
     figure.className = "lightbox-figure";
     photo = document.createElement("img");
+    // The small lightbox sizes each photo from its shape (see style.css)
+    photo.addEventListener("load", function () {
+      photo.style.setProperty("--shape", photo.naturalWidth / photo.naturalHeight);
+    });
     var text = document.createElement("figcaption");
     text.setAttribute("aria-live", "polite");
     caption = document.createElement("span");

@@ -1030,9 +1030,15 @@ button:focus-visible {
   background: rgba(0, 0, 0, 0.7);
 }
 
+/* Every photo is scaled, up or down, until it fills the same box in one
+   direction. --shape is its width divided by its height (set by script.js) */
 .lightbox-overlay.is-small .lightbox-figure img {
-  max-width: min(560px, 82vw);
-  max-height: min(460px, 56vh);
+  --box-width: min(560px, 82vw);
+  --box-height: min(460px, 56vh);
+  width: min(var(--box-width), calc(var(--box-height) * var(--shape, 1.25)));
+  height: auto;
+  max-width: none;
+  max-height: none;
 }
 
 .lightbox-overlay.is-small .lightbox-figure figcaption {
