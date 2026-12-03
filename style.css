@@ -478,7 +478,7 @@ button:focus-visible {
 }
 
 .project-layout.has-cad {
-  grid-template-columns: minmax(0, 1fr) clamp(200px, 37%, 270px);
+  grid-template-columns: minmax(0, 1fr) clamp(220px, 38%, 300px);
   grid-template-rows: auto auto;
   grid-template-areas:
     "info photos"
@@ -537,11 +537,16 @@ button:focus-visible {
   width: 100%;
 }
 
-/* Any spare width goes between the text and the photos, so their right edge
-   lines up with the rest of the page */
+/* Photos are centred in the column. Any spare height goes between them, so
+   the first still starts level with the title and the last ends level with
+   the bottom of the model */
 @media (min-width: 640px) {
-  .has-cad .project-photos .photo-link img {
-    margin-right: 0;
+  .has-cad .project-photos .photo-link:first-child img {
+    margin-top: 0;
+  }
+
+  .has-cad .project-photos .photo-link:last-child img {
+    margin-bottom: 0;
   }
 }
 
