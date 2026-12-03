@@ -460,34 +460,43 @@ button:focus-visible {
 
 /* ---------------------------------------------------------------------
    Project photos (projects page)
-   Under the title and label, a project with photos puts its text on the
-   left and a photo column on the right: one large 4:3 photo with up to
-   three square thumbnails below. On phones the photos move above the
-   text and use the full width.
+   A centred block under the description. Every photo is the same size;
+   with three, the first sits in the middle on top and the other two
+   split the row below it. They grow slightly on hover, like the hobbies
+   gallery (see the shared hover rule further down).
    --------------------------------------------------------------------- */
 .entry-block {
   scroll-margin-top: 16px;
 }
 
-.project-body.has-photos {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) 260px;
-  gap: 20px;
-  align-items: start;
-}
-
 .project-photos {
-  width: 100%;
-  max-width: 260px;
-  margin-bottom: 10px;
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 8px;
+  max-width: 520px;
+  margin: 14px auto;
 }
 
 .photo-link {
   display: block;
   position: relative;
+  width: calc(50% - 4px);
+  aspect-ratio: 4 / 3;
   overflow: hidden;
   border-radius: 6px;
   cursor: zoom-in;
+}
+
+/* Three or more: the side margins give the first photo a row to itself
+   without making it any bigger than the others */
+.photo-link:first-child:nth-last-child(n + 3) {
+  margin: 0 25%;
+}
+
+/* Only three show; the rest are reached from the lightbox */
+.photo-link:nth-child(n + 4) {
+  display: none;
 }
 
 .photo-link img {
@@ -495,26 +504,6 @@ button:focus-visible {
   width: 100%;
   height: 100%;
   object-fit: cover;
-}
-
-.project-main {
-  aspect-ratio: 4 / 3;
-}
-
-.project-thumbs {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 8px;
-  margin-top: 8px;
-}
-
-.project-thumbs .photo-link {
-  aspect-ratio: 1;
-}
-
-/* Only three thumbnails show; the rest are reached from the lightbox */
-.project-thumbs .photo-link:nth-child(n + 4) {
-  display: none;
 }
 
 .photo-link.has-more::after {
@@ -529,17 +518,165 @@ button:focus-visible {
   font-weight: 600;
 }
 
-@media (max-width: 639px) {
-  .project-body.has-photos {
-    grid-template-columns: minmax(0, 1fr);
-    gap: 12px;
-  }
+/* ---------------------------------------------------------------------
+   3D model viewer (built by cad-viewer.js, projects page)
+   --------------------------------------------------------------------- */
+.cad-viewer {
+  max-width: 520px;
+  margin: 18px auto;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  background: rgba(127, 127, 127, 0.06);
+  box-shadow: 0 6px 22px rgba(0, 0, 0, 0.22);
+}
 
-  .project-photos {
-    order: -1;
-    max-width: none;
-    margin-bottom: 0;
-  }
+:root[data-theme="light"] .cad-viewer {
+  box-shadow: 0 6px 22px rgba(36, 41, 46, 0.09);
+}
+
+.cad-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 42px;
+  padding: 7px 10px 7px 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.cad-title {
+  color: var(--text-muted);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.cad-stage {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: radial-gradient(circle at 50% 38%, #414854, #1e2125 78%);
+}
+
+:root[data-theme="light"] .cad-stage {
+  background: radial-gradient(circle at 50% 38%, #ffffff, #dfe4ea 85%);
+}
+
+.cad-stage.is-dragover {
+  outline: 2px dashed var(--link);
+  outline-offset: -8px;
+}
+
+.cad-stage canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  cursor: grab;
+  /* Until the model is clicked or tapped, vertical swipes and the mouse
+     wheel still scroll the page */
+  touch-action: pan-y;
+}
+
+.cad-stage canvas:focus {
+  touch-action: none;
+}
+
+.cad-stage canvas:active {
+  cursor: grabbing;
+}
+
+/* A thin line shows the model is selected (so the wheel now zooms) */
+.cad-stage canvas:focus,
+.cad-stage canvas:focus-visible {
+  outline: 1px solid var(--link);
+  outline-offset: -1px;
+}
+
+.cad-message {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  padding: 16px;
+  color: var(--text-muted);
+  font-size: 14px;
+  text-align: center;
+}
+
+.cad-message[hidden],
+.cad-bar[hidden],
+.cad-button[hidden],
+.cad-stage canvas[hidden] {
+  display: none;
+}
+
+.entry-block .cad-message p {
+  margin: 0;
+}
+
+.entry-block .cad-message p.cad-note {
+  max-width: 340px;
+  font-size: 12px;
+}
+
+.cad-bar {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  padding: 10px;
+  border-top: 1px solid var(--border);
+}
+
+.cad-button {
+  padding: 3px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-size: 13px;
+  cursor: pointer;
+}
+
+.cad-button:hover {
+  border-color: var(--text-muted);
+}
+
+.cad-button[aria-pressed="true"] {
+  border-color: var(--link);
+  color: var(--link);
+}
+
+.entry-block .cad-hint {
+  flex-basis: 100%;
+  margin: 2px 0 0;
+  color: var(--text-muted);
+  font-size: 12px;
+  text-align: center;
+}
+
+.cad-viewer:fullscreen {
+  display: flex;
+  flex-direction: column;
+  max-width: none;
+  margin: 0;
+  border: none;
+  border-radius: 0;
+  background: var(--bg);
+}
+
+.cad-viewer:fullscreen .cad-stage {
+  flex: 1;
+  min-height: 0;
+  aspect-ratio: auto;
 }
 
 /* ---------------------------------------------------------------------
@@ -576,10 +713,17 @@ button:focus-visible {
   background: var(--bg);
   border-radius: 4px;
   cursor: zoom-in;
+}
+
+/* The "bubble out" hover, shared by hobbies and project photos */
+.mosaic-item img,
+.photo-link {
   transition: transform 0.25s ease, opacity 0.25s ease;
 }
 
-.mosaic-item img:hover {
+.mosaic-item img:hover,
+.photo-link:hover,
+.photo-link:focus-visible {
   transform: scale(1.02);
   opacity: 0.92;
 }
@@ -710,6 +854,36 @@ button:focus-visible {
   .lightbox-next {
     right: 24px;
   }
+}
+
+/* Project photos open smaller than hobbies ones, with more of the page
+   still showing around them (data-lightbox="small" on the gallery) */
+.lightbox-overlay.is-small {
+  background: rgba(0, 0, 0, 0.55);
+}
+
+/* The lighter dimming needs a backing behind the caption to stay readable */
+.lightbox-overlay.is-small .lightbox-figure figcaption {
+  padding: 6px 12px;
+  border-radius: 8px;
+  background: rgba(0, 0, 0, 0.75);
+}
+
+.lightbox-overlay.is-small .lightbox-figure img {
+  box-shadow: 0 12px 40px rgba(0, 0, 0, 0.45);
+}
+
+.lightbox-overlay.is-small .lightbox-button {
+  background: rgba(0, 0, 0, 0.7);
+}
+
+.lightbox-overlay.is-small .lightbox-figure img {
+  max-width: min(560px, 82vw);
+  max-height: min(460px, 56vh);
+}
+
+.lightbox-overlay.is-small .lightbox-figure figcaption {
+  max-width: min(560px, 82vw);
 }
 
 /* ---------------------------------------------------------------------

@@ -48,11 +48,12 @@
 // on the hobbies page. Clicking one opens it full size, with
 // previous/next buttons (or the left/right arrow keys) that move through
 // that set only. Esc, the close button, or a click outside the photo
-// closes it. A link's data-caption is shown under the photo.
+// closes it. A link's data-caption is shown under the photo. A gallery
+// marked data-lightbox="small" opens its photos at a smaller size.
 //
-// Project photos: when a project has more than three thumbnails, the third
-// gets a "+N" label. A photo whose file is missing is removed, so a page
-// never shows a broken image.
+// Project photos: when a project has more than three, the third gets a
+// "+N" label. A photo whose file is missing is removed, so a page never
+// shows a broken image.
 // =========================================================================
 
 (function () {
@@ -87,6 +88,7 @@
     opener = trigger;
     prevButton.hidden = nextButton.hidden = items.length < 2;
     show(triggers.indexOf(trigger));
+    overlay.classList.toggle("is-small", gallery.getAttribute("data-lightbox") === "small");
     overlay.classList.add("open");
     closeButton.focus();
   }
@@ -170,10 +172,10 @@
   }
 
   function labelOverflow(gallery) {
-    var thumbs = gallery.querySelectorAll(".project-thumbs .photo-link");
-    if (thumbs.length <= 3) return;
-    var extra = thumbs.length - 3;
-    var third = thumbs[2];
+    var links = gallery.querySelectorAll(".photo-link");
+    if (links.length <= 3) return;
+    var extra = links.length - 3;
+    var third = links[2];
     third.classList.add("has-more");
     third.setAttribute("data-more", "+" + extra);
     third.setAttribute("aria-label", third.querySelector("img").alt + " (and " + extra + " more photos)");
@@ -184,12 +186,8 @@
     function remove() {
       var gallery = link.closest("[data-gallery]");
       if (!gallery) return;
-      var body = gallery.closest(".project-body");
       link.parentNode.removeChild(link);
-      if (!gallery.querySelector(PHOTOS)) {
-        gallery.parentNode.removeChild(gallery);
-        if (body) body.classList.remove("has-photos");
-      }
+      if (!gallery.querySelector(PHOTOS)) gallery.parentNode.removeChild(gallery);
     }
     if (img.complete && img.getAttribute("src") && img.naturalWidth === 0) remove();
     else img.addEventListener("error", remove);
