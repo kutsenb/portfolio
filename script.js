@@ -172,7 +172,8 @@
   }
 
   function labelOverflow(gallery) {
-    var links = gallery.querySelectorAll(".photo-link");
+    // Photos grouped in a .photo-pair are all shown, so they don't count
+    var links = gallery.querySelectorAll(":scope > .photo-link");
     if (links.length <= 3) return;
     var extra = links.length - 3;
     var third = links[2];
@@ -181,12 +182,32 @@
     third.setAttribute("aria-label", third.querySelector("img").alt + " (and " + extra + " more photos)");
   }
 
-  // In a one-photo-wide column, taller photos get proportionally more height
-  function shareHeight(link) {
+  // A photo's width divided by its height, from the img attributes
+  function shapeOf(link) {
     var img = link.querySelector("img");
     var width = Number(img.getAttribute("width"));
     var height = Number(img.getAttribute("height"));
-    if (width && height) link.style.flexGrow = (100 * height) / width;
+    return width && height ? width / height : 1;
+  }
+
+  // In a one-photo-wide column, taller photos get proportionally more
+  // height. Two photos in a .photo-pair split their row by width instead,
+  // so both come out the same height.
+  function shareSpace(gallery) {
+    var links = gallery.querySelectorAll(".photo-link");
+    Array.prototype.forEach.call(links, function (link) {
+      var shape = shapeOf(link);
+      var paired = link.parentNode.classList.contains("photo-pair");
+      link.style.setProperty("--shape", shape);
+      link.style.flexGrow = paired ? 100 * shape : 100 / shape;
+    });
+    Array.prototype.forEach.call(gallery.querySelectorAll(".photo-pair"), function (pair) {
+      var total = 0;
+      Array.prototype.forEach.call(pair.children, function (link) {
+        total += shapeOf(link);
+      });
+      pair.style.flexGrow = 100 / total;
+    });
   }
 
   function removeIfMissing(link) {
@@ -207,6 +228,7 @@
 
   function setUpGallery(gallery) {
     labelOverflow(gallery);
+    shareSpace(gallery);
 
     Array.prototype.forEach.call(gallery.querySelectorAll(PHOTOS), function (trigger) {
       trigger.addEventListener("click", function (event) {
@@ -227,7 +249,6 @@
           }
         });
       } else {
-        shareHeight(trigger);
         removeIfMissing(trigger);
       }
     });

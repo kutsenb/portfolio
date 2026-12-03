@@ -478,7 +478,7 @@ button:focus-visible {
 }
 
 .project-layout.has-cad {
-  grid-template-columns: minmax(0, 1fr) clamp(220px, 40%, 320px);
+  grid-template-columns: minmax(0, 1fr) clamp(220px, 38%, 300px);
   grid-template-rows: auto auto;
   grid-template-areas:
     "info photos"
@@ -537,15 +537,29 @@ button:focus-visible {
   width: 100%;
 }
 
+/* Two photos sharing one row of that column */
+.photo-pair {
+  display: flex;
+  flex: 1 1 0;
+  gap: 8px;
+  min-height: 0;
+}
+
+.photo-pair .photo-link {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
 /* Photos are centred in the column. Any spare height goes between them, so
    the first still starts level with the title and the last ends level with
    the bottom of the model */
 @media (min-width: 640px) {
-  .has-cad .project-photos .photo-link:first-child img {
+  .has-cad .project-photos > .photo-link:first-child img {
     margin-top: 0;
   }
 
-  .has-cad .project-photos .photo-link:last-child img {
+  .has-cad .project-photos > :last-child.photo-link img,
+  .has-cad .project-photos > .photo-pair:last-child img {
     margin-bottom: 0;
   }
 }
@@ -798,11 +812,23 @@ button:focus-visible {
     aspect-ratio: 4 / 3;
   }
 
-  .project-layout.has-cad .project-photos .photo-link:first-child:nth-last-child(n + 3),
-  .project-layout.has-cad .project-photos .photo-link:first-child:last-child {
-    grid-column: 1 / -1;
-    justify-self: center;
-    width: calc(50% - 4px);
+  /* With a model: still one column (and the pair), each box its photo's shape */
+  .project-layout.has-cad .project-photos {
+    display: flex;
+    flex-direction: column;
+  }
+
+  .project-layout.has-cad .project-photos .photo-link {
+    flex-basis: auto;
+    aspect-ratio: var(--shape, 4 / 3);
+  }
+
+  .project-layout.has-cad .project-photos .photo-pair .photo-link {
+    flex-basis: 0;
+  }
+
+  .project-layout.has-cad .photo-pair {
+    flex: none;
   }
 }
 

@@ -73,11 +73,12 @@
          title and text (.project-info) on the left, the .project-photos
          column on the right, which is always exactly as tall as the left
          side. With a 3D model (add the class has-cad, see the solar
-         entry) the three photos stack in one column; without one (see the
-         rover) the first sits centred on top and the other two share the
-         row below. With more than three, the third gets a "+N" label by
-         itself and the rest can be browsed after clicking. Photos are
-         shown whole, never cropped.
+         entry) photos stack in one column, and two can share a row by
+         wrapping them in a .photo-pair; without one (see the rover) the
+         first sits centred on top and the other two share the row below.
+         With more than three outside a pair, the third gets a "+N" label
+         by itself and the rest can be browsed after clicking. The layout
+         shows photos whole, never cropped.
          Give every photo alt text, width and height (the file's pixel
          size, which also decides how much room it gets) and a one-line
          data-caption.
@@ -133,9 +134,14 @@
             <a class="photo-link" href="images/projects/solar/2.jpg" data-caption="Lid off: the wiring and sensor probe inside the hull.">
               <img src="images/projects/solar/2.jpg" width="702" height="515" loading="lazy" alt="The monitor with its lid removed, showing wiring and a sensor probe under the solar panel" />
             </a>
-            <a class="photo-link" href="images/projects/solar/3.jpg" data-caption="Assembled on the table, then being placed in a tub of water.">
-              <img src="images/projects/solar/3.jpg" width="743" height="293" loading="lazy" alt="Two photos side by side: the assembled monitor with grey buoys on a table, and the monitor being lowered into a blue tub of water while someone films it on a phone" />
-            </a>
+            <div class="photo-pair">
+              <a class="photo-link" href="images/projects/solar/3.jpg" data-caption="Assembled on the table.">
+                <img src="images/projects/solar/3.jpg" width="426" height="400" loading="lazy" alt="The assembled monitor with grey buoys on a table" />
+              </a>
+              <a class="photo-link" href="images/projects/solar/4.jpg" data-caption="Being placed in a tub of water.">
+                <img src="images/projects/solar/4.jpg" width="426" height="293" loading="lazy" alt="The monitor being lowered into a blue tub of water while someone films it on a phone" />
+              </a>
+            </div>
           </div>
         </div>
       </div>
