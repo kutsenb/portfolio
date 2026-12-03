@@ -65,28 +65,33 @@
          Listed newest first. The line under each title says whether it
          is Undergrad or Personal work. Writing about a project goes
          inside its entry-block as extra <p> paragraphs, just above the
-         .entry-meta line.
-         Each entry-block optionally holds a .photo-row with a
-         data-photos prefix (e.g. "solar") and data-title; script.js
-         probes images/<prefix>-1.jpg, -2.jpg, ... and fills the row
-         with whichever ones actually exist, so a project with no
-         photos yet simply renders an empty (hidden) row. -->
+         .entry-meta line. Each entry's id (e.g. "solar") makes links
+         like projects.html#solar jump to it.
+
+         Photos live in images/projects/<id>/ as 1.jpg, 2.jpg, ...
+         A project with photos wraps its text in .project-body (see the
+         solar entry): text on the left, photos on the right.
+         - 1.jpg is the large photo (.project-main).
+         - The rest go in .project-thumbs. Only three thumbnails show;
+           with more than that, the third one gets a "+N" label by itself
+           and the others can still be browsed after clicking.
+         - Give every photo alt text, width and height (the file's pixel
+           size) and a one-line data-caption.
+         A project without photos has no .project-body, so its text uses
+         the full width. -->
     <main class="content">
       <h2 class="section-heading">Projects</h2>
       <p class="page-intro">Engineering builds from coursework and personal work, with occasional writing on what I'm learning.</p>
 
       <div class="entry-block" id="capstone">
         <h2><a href="capstone.html">Save the Bees and Us</a></h2>
-        <span class="entry-date">Undergrad (Capstone)</span>
+        <span class="entry-date">Undergrad (Capstone) &middot; Fall 2026 to present</span>
         <p>
-          A push-cart weeding robot for homes and small farms. A computer
-          vision model finds invasive weeds and a 450 nm blue diode laser burns
-          them at the stem, with a guarded cutter for tall weeds and an
-          emergency stop. Still in progress, and I'm writing about it as it
-          develops.
+          A battery-powered robot for homeowners and small organic farmers that
+          identifies weeds with a trainable computer vision model and removes
+          them with a laser, with an emergency stop for safety.
         </p>
-        <div class="photo-row" data-photos="capstone" data-title="Laser Weeding Robot"></div>
-        <p class="entry-meta">Computer Vision &middot; YOLO &middot; NVIDIA Jetson &middot; Laser Safety</p>
+        <p><a href="capstone.html">Read more &rarr;</a></p>
       </div>
 
       <div class="entry-block" id="personal-portfolio-website">
@@ -98,20 +103,36 @@
         <p class="entry-meta">HTML &middot; CSS &middot; JavaScript &middot; Git</p>
       </div>
 
-      <div class="entry-block" id="solar-water-monitor">
+      <div class="entry-block" id="solar">
         <h2>Solar Powered Floating Water Quality Monitor</h2>
         <span class="entry-date">Undergrad</span>
-        <p>
-          A floating platform with dual-axis sun tracking that measures water
-          pH and temperature and streams readings to a live dashboard. Built
-          on three 3D-printed buoys &mdash; learned that keeping heavy parts
-          low and close to the waterline matters more than the math suggests.
-        </p>
-        <div class="photo-row" data-photos="solar" data-title="Solar Powered Floating Water Quality Monitor"></div>
-        <p class="entry-meta">SolidWorks &middot; Arduino MKR 1010 &middot; 3D Printing &middot; IoT</p>
+        <div class="project-body has-photos">
+          <div class="project-text">
+            <p>
+              A floating platform with dual-axis sun tracking that measures water
+              pH and temperature and streams readings to a live dashboard. Built
+              on three 3D-printed buoys &mdash; learned that keeping heavy parts
+              low and close to the waterline matters more than the math suggests.
+            </p>
+            <p class="entry-meta">SolidWorks &middot; Arduino MKR 1010 &middot; 3D Printing &middot; IoT</p>
+          </div>
+          <div class="project-photos" data-gallery="solar">
+            <a class="photo-link project-main" href="images/projects/solar/1.jpg" data-caption="The monitor on a lab table, with white and grey buoys.">
+              <img src="images/projects/solar/1.jpg" width="1280" height="1058" loading="lazy" alt="3D-printed floating monitor on a table, its solar panel tilted above a round white hull, with loose white and grey buoys beside it" />
+            </a>
+            <div class="project-thumbs">
+              <a class="photo-link" href="images/projects/solar/2.jpg" data-caption="Lid off: the wiring and sensor probe inside the hull.">
+                <img src="images/projects/solar/2.jpg" width="702" height="800" loading="lazy" alt="The monitor with its lid removed, showing wiring and a sensor probe under the solar panel, the slotted round lid lying in front" />
+              </a>
+              <a class="photo-link" href="images/projects/solar/3.jpg" data-caption="Assembled on the table, then being placed in a tub of water.">
+                <img src="images/projects/solar/3.jpg" width="426" height="800" loading="lazy" alt="Two photos: the assembled monitor with grey buoys on a table, and a person lowering it into a blue tub of water while someone films on a phone" />
+              </a>
+            </div>
+          </div>
+        </div>
       </div>
 
-      <div class="entry-block" id="security-object-tracking">
+      <div class="entry-block" id="security-tracking">
         <h2>Automated Security and Object Tracking System</h2>
         <span class="entry-date">Undergrad</span>
         <p>
@@ -119,21 +140,37 @@
           hardware for two-axis object tracking, with documented calibration
           and testing results.
         </p>
-        <div class="photo-row" data-photos="labview" data-title="Automated Security and Object Tracking System"></div>
         <p class="entry-meta">LabVIEW &middot; DAQ &middot; Sensors</p>
       </div>
 
-      <div class="entry-block" id="medical-rover">
+      <div class="entry-block" id="rover">
         <h2>Remote Controlled Rover</h2>
         <span class="entry-date">Undergrad</span>
-        <p>
-          A remote-controlled rover with Ackermann steering and a custom PLA
-          gearbox that carries medical supplies through hospitals, reducing
-          staff exposure in high-risk areas. Found that the steering mounts
-          needed reinforcement under full load.
-        </p>
-        <div class="photo-row" data-photos="rover" data-title="Remote Controlled Medical Rover"></div>
-        <p class="entry-meta">SolidWorks &middot; Arduino &middot; FEA &middot; 3D Printing</p>
+        <div class="project-body has-photos">
+          <div class="project-text">
+            <p>
+              A remote-controlled rover with Ackermann steering and a custom PLA
+              gearbox that carries medical supplies through hospitals, reducing
+              staff exposure in high-risk areas. Found that the steering mounts
+              needed reinforcement under full load.
+            </p>
+            <p class="entry-meta">SolidWorks &middot; Arduino &middot; FEA &middot; 3D Printing</p>
+          </div>
+          <div class="project-photos" data-gallery="rover">
+            <a class="photo-link project-main" href="images/projects/rover/1.jpg" data-caption="The rover on a lab table, with its top tray and front ultrasonic sensor.">
+              <!-- object-position keeps the rover centred in the 4:3 box -->
+              <img src="images/projects/rover/1.jpg" width="600" height="800" loading="lazy" style="object-position: 50% 68%" alt="Red rover with a white cross on its sloped front, an ultrasonic sensor on the nose, a flat tray on top and black spoked wheels" />
+            </a>
+            <div class="project-thumbs">
+              <a class="photo-link" href="images/projects/rover/2.jpg" data-caption="Labelled side view of the rover and layout of the gearbox.">
+                <img src="images/projects/rover/2.jpg" width="1280" height="1160" loading="lazy" alt="Labelled diagram: a side view of the rover marking the storage area, ultrasonic sensor, IMU receiver module and wheels, above a gearbox view marking the DC motor, shafts, nylon bearings, M2 screws and spiders" />
+              </a>
+              <a class="photo-link" href="images/projects/rover/3.jpg" data-caption="Power paths through the gearbox for gear 1, gear 2 and reverse.">
+                <img src="images/projects/rover/3.jpg" width="1280" height="960" loading="lazy" alt="Top view of the gearbox and DC motor, with red, blue and green arrows tracing the gear 1, gear 2 and reverse gear powertrains" />
+              </a>
+            </div>
+          </div>
+        </div>
       </div>
 
       <div class="entry-block" id="plant-watering">
@@ -144,7 +181,6 @@
           12 V pump on and off to keep soil moisture in range, with live
           readings on an OLED.
         </p>
-        <div class="photo-row" data-photos="plant" data-title="Automated Plant Watering System"></div>
         <p class="entry-meta">Java &middot; Arduino &middot; Firmata4j &middot; JUnit</p>
       </div>
 

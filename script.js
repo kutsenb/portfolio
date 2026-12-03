@@ -42,92 +42,191 @@
 })();
 
 // =========================================================================
-// Project photo thumbnails + lightbox
-// Each .photo-row on the page names an image prefix (e.g. "solar"). Since
-// this is a static site with no server-side directory listing, we just
-// try loading images/<prefix>-1.jpg, -2.jpg, ... up to MAX_PHOTOS and
-// keep whichever ones actually exist. That way a project's row fills in
-// automatically as photos are added to images/, and a project with none
-// yet renders nothing instead of broken image icons.
+// Photo galleries + lightbox (projects and hobbies pages)
+// Any element with data-gallery="name" is one set of photos. Its photos
+// are either links with class "photo-link" (projects) or the grid images
+// on the hobbies page. Clicking one opens it full size, with
+// previous/next buttons (or the left/right arrow keys) that move through
+// that set only. Esc, the close button, or a click outside the photo
+// closes it. A link's data-caption is shown under the photo.
+//
+// Project photos: when a project has more than three thumbnails, the third
+// gets a "+N" label. A photo whose file is missing is removed, so a page
+// never shows a broken image.
 // =========================================================================
 
 (function () {
-  var MAX_PHOTOS_PER_PROJECT = 10;
+  var PHOTOS = ".photo-link, .mosaic-item img";
+  var overlay, figure, photo, caption, counter, prevButton, nextButton, closeButton;
+  var items = [];
+  var current = 0;
+  var opener = null;
 
-  function tryLoadPhoto(row, prefix, title, index) {
-    return new Promise(function (resolve) {
-      var src = "images/" + prefix + "-" + index + ".jpg";
-      var probe = new Image();
-      probe.onload = function () {
-        var thumb = document.createElement("img");
-        thumb.src = src;
-        thumb.alt = title + " — photo " + index;
-        thumb.addEventListener("click", function () {
-          openLightbox(src, thumb.alt);
-        });
-        resolve(thumb);
-      };
-      probe.onerror = function () {
-        resolve(null);
-      };
-      probe.src = src;
-    });
+  function describe(trigger) {
+    var isImage = trigger.tagName === "IMG";
+    var img = isImage ? trigger : trigger.querySelector("img");
+    return {
+      src: isImage ? trigger.src : trigger.href,
+      alt: img ? img.alt : "",
+      caption: trigger.getAttribute("data-caption") || "",
+    };
   }
 
-  function loadPhotoRow(row) {
-    var prefix = row.getAttribute("data-photos");
-    var title = row.getAttribute("data-title") || "";
-    if (!prefix) return;
+  function show(i) {
+    current = (i + items.length) % items.length;
+    var item = items[current];
+    photo.src = item.src;
+    photo.alt = item.alt;
+    caption.textContent = item.caption;
+    counter.textContent = items.length > 1 ? current + 1 + " / " + items.length : "";
+  }
 
-    var attempts = [];
-    for (var i = 1; i <= MAX_PHOTOS_PER_PROJECT; i++) {
-      attempts.push(tryLoadPhoto(row, prefix, title, i));
-    }
+  function open(gallery, trigger) {
+    var triggers = Array.prototype.slice.call(gallery.querySelectorAll(PHOTOS));
+    items = triggers.map(describe);
+    opener = trigger;
+    prevButton.hidden = nextButton.hidden = items.length < 2;
+    show(triggers.indexOf(trigger));
+    overlay.classList.add("open");
+    closeButton.focus();
+  }
 
-    Promise.all(attempts).then(function (thumbs) {
-      thumbs.forEach(function (thumb) {
-        if (thumb) row.appendChild(thumb);
+  function close() {
+    overlay.classList.remove("open");
+    photo.removeAttribute("src");
+    if (opener) opener.focus({ preventScroll: true });
+  }
+
+  function onKey(event) {
+    if (!overlay.classList.contains("open")) return;
+
+    if (event.key === "Escape") {
+      close();
+    } else if (event.key === "ArrowLeft" && items.length > 1) {
+      show(current - 1);
+    } else if (event.key === "ArrowRight" && items.length > 1) {
+      show(current + 1);
+    } else if (event.key === "Tab") {
+      // Keep keyboard focus on the lightbox buttons while it is open
+      var buttons = [closeButton, prevButton, nextButton].filter(function (button) {
+        return !button.hidden;
       });
-      if (row.children.length > 0) row.classList.add("has-photos");
+      var next = buttons.indexOf(document.activeElement) + (event.shiftKey ? -1 : 1);
+      buttons[(next + buttons.length) % buttons.length].focus();
+    } else {
+      return;
+    }
+    event.preventDefault();
+  }
+
+  function makeButton(className, label, symbol, onClick) {
+    var button = document.createElement("button");
+    button.type = "button";
+    button.className = "lightbox-button " + className;
+    button.setAttribute("aria-label", label);
+    button.textContent = symbol;
+    button.addEventListener("click", onClick);
+    return button;
+  }
+
+  function buildLightbox() {
+    overlay = document.createElement("div");
+    overlay.className = "lightbox-overlay";
+    overlay.setAttribute("role", "dialog");
+    overlay.setAttribute("aria-modal", "true");
+    overlay.setAttribute("aria-label", "Photo viewer");
+
+    closeButton = makeButton("lightbox-close", "Close", "×", close);
+    prevButton = makeButton("lightbox-prev", "Previous photo", "‹", function () {
+      show(current - 1);
     });
+    nextButton = makeButton("lightbox-next", "Next photo", "›", function () {
+      show(current + 1);
+    });
+
+    figure = document.createElement("figure");
+    figure.className = "lightbox-figure";
+    photo = document.createElement("img");
+    var text = document.createElement("figcaption");
+    text.setAttribute("aria-live", "polite");
+    caption = document.createElement("span");
+    counter = document.createElement("span");
+    counter.className = "lightbox-count";
+    text.appendChild(caption);
+    text.appendChild(counter);
+    figure.appendChild(photo);
+    figure.appendChild(text);
+
+    [closeButton, prevButton, figure, nextButton].forEach(function (node) {
+      overlay.appendChild(node);
+    });
+    document.body.appendChild(overlay);
+
+    // A click anywhere outside the photo, caption and buttons closes it
+    overlay.addEventListener("click", function (event) {
+      if (event.target === overlay || event.target === figure) close();
+    });
+    document.addEventListener("keydown", onKey);
   }
 
-  var lightbox, lightboxImg;
-
-  function openLightbox(src, alt) {
-    lightboxImg.src = src;
-    lightboxImg.alt = alt;
-    lightbox.classList.add("open");
+  function labelOverflow(gallery) {
+    var thumbs = gallery.querySelectorAll(".project-thumbs .photo-link");
+    if (thumbs.length <= 3) return;
+    var extra = thumbs.length - 3;
+    var third = thumbs[2];
+    third.classList.add("has-more");
+    third.setAttribute("data-more", "+" + extra);
+    third.setAttribute("aria-label", third.querySelector("img").alt + " (and " + extra + " more photos)");
   }
 
-  function closeLightbox() {
-    lightbox.classList.remove("open");
-    lightboxImg.src = "";
+  function removeIfMissing(link) {
+    var img = link.querySelector("img");
+    function remove() {
+      var gallery = link.closest("[data-gallery]");
+      if (!gallery) return;
+      var body = gallery.closest(".project-body");
+      link.parentNode.removeChild(link);
+      if (!gallery.querySelector(PHOTOS)) {
+        gallery.parentNode.removeChild(gallery);
+        if (body) body.classList.remove("has-photos");
+      }
+    }
+    if (img.complete && img.getAttribute("src") && img.naturalWidth === 0) remove();
+    else img.addEventListener("error", remove);
+  }
+
+  function setUpGallery(gallery) {
+    labelOverflow(gallery);
+
+    Array.prototype.forEach.call(gallery.querySelectorAll(PHOTOS), function (trigger) {
+      trigger.addEventListener("click", function (event) {
+        // Let ctrl/cmd-click still open the file in a new tab
+        if (event.ctrlKey || event.metaKey || event.shiftKey) return;
+        event.preventDefault();
+        open(gallery, trigger);
+      });
+
+      if (trigger.tagName === "IMG") {
+        // Plain images need help to work from the keyboard
+        trigger.tabIndex = 0;
+        trigger.setAttribute("role", "button");
+        trigger.addEventListener("keydown", function (event) {
+          if (event.key === "Enter" || event.key === " ") {
+            event.preventDefault();
+            open(gallery, trigger);
+          }
+        });
+      } else {
+        removeIfMissing(trigger);
+      }
+    });
   }
 
   document.addEventListener("DOMContentLoaded", function () {
-    var rows = document.querySelectorAll(".photo-row[data-photos]");
-    var mosaicImages = document.querySelectorAll(".mosaic-item img");
-    if (rows.length === 0 && mosaicImages.length === 0) return;
-
-    lightbox = document.createElement("div");
-    lightbox.className = "lightbox-overlay";
-    lightboxImg = document.createElement("img");
-    lightbox.appendChild(lightboxImg);
-    document.body.appendChild(lightbox);
-
-    lightbox.addEventListener("click", closeLightbox);
-    document.addEventListener("keydown", function (e) {
-      if (e.key === "Escape") closeLightbox();
-    });
-
-    rows.forEach(loadPhotoRow);
-
-    mosaicImages.forEach(function (img) {
-      img.addEventListener("click", function () {
-        openLightbox(img.src, img.alt);
-      });
-    });
+    var galleries = document.querySelectorAll("[data-gallery]");
+    if (galleries.length === 0) return;
+    buildLightbox();
+    galleries.forEach(setUpGallery);
   });
 })();
 
