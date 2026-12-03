@@ -181,6 +181,14 @@
     third.setAttribute("aria-label", third.querySelector("img").alt + " (and " + extra + " more photos)");
   }
 
+  // In a one-photo-wide column, taller photos get proportionally more height
+  function shareHeight(link) {
+    var img = link.querySelector("img");
+    var width = Number(img.getAttribute("width"));
+    var height = Number(img.getAttribute("height"));
+    if (width && height) link.style.flexGrow = (100 * height) / width;
+  }
+
   function removeIfMissing(link) {
     var img = link.querySelector("img");
     function remove() {
@@ -219,6 +227,7 @@
           }
         });
       } else {
+        shareHeight(trigger);
         removeIfMissing(trigger);
       }
     });

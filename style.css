@@ -462,9 +462,9 @@ button:focus-visible {
    Project photos (projects page)
    Title and text on the left, photos in a column on the right that is
    exactly as tall as the left side (text, plus the 3D model if there is
-   one). Every photo in a project is the same size. They grow slightly on
-   hover, like the hobbies gallery (see the shared hover rule further
-   down). On phones everything is one column.
+   one). Photos are never cropped: each is shown whole, as small as it
+   needs to be. They grow slightly on hover, like the hobbies gallery (see
+   the shared hover rule further down). On phones everything is one column.
    --------------------------------------------------------------------- */
 .entry-block {
   scroll-margin-top: 16px;
@@ -478,6 +478,7 @@ button:focus-visible {
 }
 
 .project-layout.has-cad {
+  grid-template-columns: minmax(0, 1fr) clamp(200px, 37%, 270px);
   grid-template-rows: auto auto;
   grid-template-areas:
     "info photos"
@@ -515,7 +516,7 @@ button:focus-visible {
   gap: 8px;
 }
 
-/* Without a model: the first photo centred on top, two below, all equal */
+/* Without a model: the first photo centred on top, two below */
 .photo-link:first-child:nth-last-child(n + 3),
 .photo-link:first-child:last-child {
   grid-column: 1 / -1;
@@ -523,22 +524,31 @@ button:focus-visible {
   width: calc(50% - 4px);
 }
 
-/* With a model the column is tall: one photo above another */
+/* With a model the column is tall: one photo above another. Each gets a
+   share of the height that matches its shape (script.js sets flex-grow from
+   the image's width and height), so they all come out the same width */
 .has-cad .project-photos {
-  grid-template-columns: minmax(0, 1fr);
+  display: flex;
+  flex-direction: column;
 }
 
 .has-cad .project-photos .photo-link {
-  grid-column: auto;
+  flex: 1 1 0;
   width: 100%;
+}
+
+/* Any spare width goes between the text and the photos, so their right edge
+   lines up with the rest of the page */
+@media (min-width: 640px) {
+  .has-cad .project-photos .photo-link img {
+    margin-right: 0;
+  }
 }
 
 .photo-link {
   display: block;
   position: relative;
   min-height: 0;
-  overflow: hidden;
-  border-radius: 6px;
   cursor: zoom-in;
 }
 
@@ -547,13 +557,27 @@ button:focus-visible {
   display: none;
 }
 
+/* The whole photo, centred in its space and shrunk to fit */
 .photo-link img {
   position: absolute;
   inset: 0;
   display: block;
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
+  width: auto;
+  height: auto;
+  max-width: 100%;
+  max-height: 100%;
+  margin: auto;
+  border-radius: 6px;
+}
+
+/* Keyboard focus outlines the photo itself, not the space around it */
+.photo-link:focus-visible {
+  outline: none;
+}
+
+.photo-link:focus-visible img {
+  outline: 2px solid var(--link);
+  outline-offset: 1px;
 }
 
 .photo-link.has-more::after {
@@ -705,14 +729,6 @@ button:focus-visible {
   color: var(--link);
 }
 
-.entry-block .cad-hint {
-  flex-basis: 100%;
-  margin: 2px 0 0;
-  color: var(--text-muted);
-  font-size: 12px;
-  text-align: center;
-}
-
 .cad-viewer:fullscreen {
   display: flex;
   flex-direction: column;
@@ -767,6 +783,7 @@ button:focus-visible {
   .project-layout .project-photos,
   .project-layout.has-cad .project-photos {
     contain: none;
+    display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-auto-rows: auto;
     margin-top: 14px;

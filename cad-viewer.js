@@ -571,16 +571,6 @@
     ].forEach(function (node) {
       bar.appendChild(node);
     });
-    var touch = window.matchMedia("(pointer: coarse)").matches;
-    bar.appendChild(
-      element(
-        "p",
-        "cad-hint",
-        touch
-          ? "Drag to rotate. Tap, then use two fingers to zoom and move."
-          : "Drag to rotate, right-drag to move. Click, then scroll to zoom."
-      )
-    );
 
     host.appendChild(head);
     host.appendChild(stage);
