@@ -187,7 +187,11 @@
       var gallery = link.closest("[data-gallery]");
       if (!gallery) return;
       link.parentNode.removeChild(link);
-      if (!gallery.querySelector(PHOTOS)) gallery.parentNode.removeChild(gallery);
+      if (!gallery.querySelector(PHOTOS)) {
+        var layout = gallery.closest(".project-layout");
+        if (layout) layout.classList.add("no-photos");
+        gallery.parentNode.removeChild(gallery);
+      }
     }
     if (img.complete && img.getAttribute("src") && img.naturalWidth === 0) remove();
     else img.addEventListener("error", remove);

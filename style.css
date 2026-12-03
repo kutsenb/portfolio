@@ -460,38 +460,86 @@ button:focus-visible {
 
 /* ---------------------------------------------------------------------
    Project photos (projects page)
-   A centred block under the description. Every photo is the same size;
-   with three, the first sits in the middle on top and the other two
-   split the row below it. They grow slightly on hover, like the hobbies
-   gallery (see the shared hover rule further down).
+   Title and text on the left, photos in a column on the right that is
+   exactly as tall as the left side (text, plus the 3D model if there is
+   one). Every photo in a project is the same size. They grow slightly on
+   hover, like the hobbies gallery (see the shared hover rule further
+   down). On phones everything is one column.
    --------------------------------------------------------------------- */
 .entry-block {
   scroll-margin-top: 16px;
 }
 
+.project-layout {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(200px, 34%, 270px);
+  grid-template-areas: "info photos";
+  column-gap: 22px;
+}
+
+.project-layout.has-cad {
+  grid-template-rows: auto auto;
+  grid-template-areas:
+    "info photos"
+    "cad photos";
+}
+
+/* Used if none of a project's photos can be loaded */
+.project-layout.no-photos {
+  grid-template-columns: minmax(0, 1fr);
+  grid-template-areas: "info";
+}
+
+.project-layout.has-cad.no-photos {
+  grid-template-areas:
+    "info"
+    "cad";
+}
+
+.project-info {
+  grid-area: info;
+}
+
+.entry-block .project-info p:last-child {
+  margin-bottom: 0;
+}
+
 .project-photos {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: center;
+  grid-area: photos;
+  /* The photos never make the row taller: they fill whatever height the
+     left side has */
+  contain: size;
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-auto-rows: minmax(0, 1fr);
   gap: 8px;
-  max-width: 520px;
-  margin: 14px auto;
+}
+
+/* Without a model: the first photo centred on top, two below, all equal */
+.photo-link:first-child:nth-last-child(n + 3),
+.photo-link:first-child:last-child {
+  grid-column: 1 / -1;
+  justify-self: center;
+  width: calc(50% - 4px);
+}
+
+/* With a model the column is tall: one photo above another */
+.has-cad .project-photos {
+  grid-template-columns: minmax(0, 1fr);
+}
+
+.has-cad .project-photos .photo-link {
+  grid-column: auto;
+  width: 100%;
 }
 
 .photo-link {
   display: block;
   position: relative;
-  width: calc(50% - 4px);
-  aspect-ratio: 4 / 3;
+  min-height: 0;
   overflow: hidden;
   border-radius: 6px;
   cursor: zoom-in;
-}
-
-/* Three or more: the side margins give the first photo a row to itself
-   without making it any bigger than the others */
-.photo-link:first-child:nth-last-child(n + 3) {
-  margin: 0 25%;
 }
 
 /* Only three show; the rest are reached from the lightbox */
@@ -500,6 +548,8 @@ button:focus-visible {
 }
 
 .photo-link img {
+  position: absolute;
+  inset: 0;
   display: block;
   width: 100%;
   height: 100%;
@@ -677,6 +727,61 @@ button:focus-visible {
   flex: 1;
   min-height: 0;
   aspect-ratio: auto;
+}
+
+/* Inside a project layout the model box fills the left column, directly
+   under the text, and is a little shorter than usual */
+.project-layout .cad-viewer {
+  grid-area: cad;
+}
+
+.project-layout .cad-viewer:not(:fullscreen) {
+  width: 100%;
+  max-width: none;
+  min-width: 0;
+  margin: 14px 0 0;
+}
+
+.project-layout .cad-viewer:not(:fullscreen) .cad-stage {
+  aspect-ratio: 16 / 11;
+}
+
+/* Phones: text, then photos at full width, then the model */
+@media (max-width: 639px) {
+  .project-layout,
+  .project-layout.has-cad {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
+    grid-template-areas:
+      "info"
+      "photos";
+  }
+
+  .project-layout.has-cad {
+    grid-template-areas:
+      "info"
+      "photos"
+      "cad";
+  }
+
+  .project-layout .project-photos,
+  .project-layout.has-cad .project-photos {
+    contain: none;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-auto-rows: auto;
+    margin-top: 14px;
+  }
+
+  .project-layout .project-photos .photo-link {
+    aspect-ratio: 4 / 3;
+  }
+
+  .project-layout.has-cad .project-photos .photo-link:first-child:nth-last-child(n + 3),
+  .project-layout.has-cad .project-photos .photo-link:first-child:last-child {
+    grid-column: 1 / -1;
+    justify-self: center;
+    width: calc(50% - 4px);
+  }
 }
 
 /* ---------------------------------------------------------------------
