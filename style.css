@@ -516,8 +516,8 @@ button:focus-visible {
   gap: 8px;
 }
 
-/* Without a model: the first photo centred on top, two below */
-.photo-link:first-child:nth-last-child(n + 3),
+/* Without a model: two photos on top, the third centred below */
+.photo-link:nth-child(3),
 .photo-link:first-child:last-child {
   grid-column: 1 / -1;
   justify-self: center;
